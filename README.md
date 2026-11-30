@@ -18,6 +18,8 @@
 
 **DisManager** es una aplicación en Python para administrar múltiples procesos y retransmitir sus consolas en tiempo real a través de un bot de Discord. Es una evolución de **McDis-RCON** (desarrollado a mano originalmente con las contribuciones de Mauricio y Elí Maciel); gran parte de su adaptación a esta nueva versión se realizó con **Gemini 4 Hydrogen**, combinada con partes escritas a mano y una revisión de la lógica principal adaptada por el modelo.
 
+> **Plataforma:** DisManager está diseñado para ejecutarse en **Linux**. Aunque puede iniciar en Windows (donde se utiliza principalmente para pruebas locales), no está pensado ni garantizado para producción en ese sistema operativo.
+
 ## Características
 
 - **Soporte para inglés y español:** interfaz y mensajes configurables desde `config.yml`.
@@ -33,7 +35,7 @@
 
 ## Instalación
 
-Requisitos: **Python 3.13 o superior**.
+Requisitos: **Linux** y **Python 3.13 o superior**.
 
 ```sh
 pip install dismanager
