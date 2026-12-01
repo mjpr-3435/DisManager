@@ -44,12 +44,6 @@ def remove_path(path: Path) -> None:
         path.unlink()
 
 
-def clear_directory_contents(directory: Path) -> None:
-    """Remove all immediate children inside ``directory`` without deleting ``directory`` itself."""
-    for child in directory.iterdir():
-        remove_path(child)
-
-
 def count_files(directory: Path, *, exclude_name: str | None = None) -> int:
     """Count regular files under ``directory``, optionally excluding a root-level filename."""
     total = 0

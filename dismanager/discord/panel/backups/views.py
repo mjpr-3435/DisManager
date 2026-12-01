@@ -170,6 +170,13 @@ class _BackupSelect(discord.ui.Select[BackupsView]):
             )
             return
 
+        if process.is_backup_busy():
+            await interaction.response.send_message(
+                _('✖ A backup or restore operation is already in progress for `{}`.').format(process.name),
+                ephemeral=True,
+            )
+            return
+
         selected = self.values[0]
         source_message_id = interaction.message.id if interaction.message is not None else None
         entry = next((item for item in view.entries if item.name == selected), None)
@@ -211,6 +218,13 @@ class _CreateBackupButton(discord.ui.Button[BackupsView]):
         if process.is_running():
             await interaction.response.send_message(
                 _('✖ Process `{}` is running. Stop it before managing backups.').format(process.name),
+                ephemeral=True,
+            )
+            return
+
+        if process.is_backup_busy():
+            await interaction.response.send_message(
+                _('✖ A backup or restore operation is already in progress for `{}`.').format(process.name),
                 ephemeral=True,
             )
             return

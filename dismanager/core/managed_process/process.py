@@ -108,6 +108,8 @@ class ManagedProcess:
 
     def start(self) -> bool:
         """Start the configured subprocess and begin reading its output."""
+        if self.is_backup_busy():
+            return False
         return self._runner.start()
 
     def stop(self) -> bool:
@@ -120,6 +122,8 @@ class ManagedProcess:
 
     async def restart(self) -> bool:
         """Stop the process cleanly, wait for exit and relay drain, and start it again."""
+        if self.is_backup_busy():
+            return False
         if self.is_running():
             if self._runner.is_alive:
                 self.stop()
@@ -174,6 +178,10 @@ class ManagedProcess:
         return path_size_bytes(self._config.resolve_path())
 
     # Backups
+
+    def is_backup_busy(self) -> bool:
+        """Return ``True`` while a backup or restore operation is running for this process."""
+        return self._backups.is_busy()
 
     def list_backups(self) -> list[BackupEntry]:
         """Return existing numbered backups for this process, ordered 1..N."""

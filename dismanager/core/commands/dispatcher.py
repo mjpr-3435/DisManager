@@ -110,6 +110,9 @@ def _format_result(ok: bool, message: str, *, markdown: bool) -> tuple[bool, str
 
 
 async def _execute_process_action(process: ManagedProcess, action: ProcessAction) -> tuple[bool, str]:
+    if action in {'start', 'restart'} and process.is_backup_busy():
+        return False, _('A backup or restore operation is currently in progress for this process.')
+
     if action == 'start':
         if process.is_running():
             return False, _('The process is already running.')

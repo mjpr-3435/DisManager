@@ -463,6 +463,9 @@ msgstr  "Forzando cierre del proceso."
 msgid   "Restarting process."
 msgstr  "Reiniciando proceso."
 
+msgid   "A backup or restore operation is currently in progress for this process."
+msgstr  "Hay una copia de seguridad o restauración en curso para este proceso."
+
 ### ———————————————————————————————————————
 ### backups
 
@@ -531,6 +534,9 @@ msgstr  "Actualizar"
 
 msgid   "✖ Process `{}` is running. Stop it before managing backups."
 msgstr  "✖ El proceso `{}` está en ejecución. Detenlo antes de gestionar copias."
+
+msgid   "✖ A backup or restore operation is already in progress for `{}`."
+msgstr  "✖ Ya hay una copia de seguridad o restauración en curso para `{}`."
 
 msgid   "Create a new backup for `{}`?"
 msgstr  "¿Crear una nueva copia de seguridad para `{}`?"

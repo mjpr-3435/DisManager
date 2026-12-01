@@ -1,6 +1,5 @@
 from .archive_operations import compress_directory, extract_archive
 from .file_operations import (
-    clear_directory_contents,
     copy_tree_with_progress,
     count_files,
     create_directory,
@@ -36,7 +35,6 @@ __all__ = [
     'PreviewUnavailable',
     'SandboxPaths',
     'TextPreview',
-    'clear_directory_contents',
     'compress_directory',
     'copy_tree_with_progress',
     'count_files',
